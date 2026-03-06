@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Приглашение</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:#f7f3ef;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+section.show{
+opacity:1;
+transform:translateY(0);
+}
+
+h1{
+font-size:40px;
+}
+
+.map{
+width:80%;
+height:300px;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="music.mp3">
+</audio>
+
+<section>
+<h1>Айжамал & ...</h1>
+<p>Приглашаем вас на нашу свадьбу</p>
+</section>
+
+<section>
+<h1>Дата</h1>
+<p>20 июля 2026</p>
+<p>17:00</p>
+</section>
+
+<section>
+<h1>Место</h1>
+<p>Ресторан Keremet</p>
+
+<iframe class="map"
+src="https://www.google.com/maps?q=Almaty&output=embed">
+</iframe>
+
+</section>
+
+<section>
+<h1>Подтвердите участие</h1>
+
+<form action="https://formspree.io/f/yourID" method="POST">
+
+<input type="text" name="name" placeholder="Ваше имя"><br><br>
+
+<select name="answer">
+<option>Приду</option>
+<option>Не смогу</option>
+</select><br><br>
+
+<button type="submit">Отправить</button>
+
+</form>
+
+</section>
+
+<script>
+
+const sections=document.querySelectorAll("section")
+
+window.addEventListener("scroll",()=>{
+
+sections.forEach(sec=>{
+const top=sec.getBoundingClientRect().top
+if(top<window.innerHeight-100){
+sec.classList.add("show")
+}
+
+})
+
+})
+
+</script>
+
+</body>
+</html>
